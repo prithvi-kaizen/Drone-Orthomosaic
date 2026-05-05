@@ -1,0 +1,42 @@
+classes:
+  - background
+  - impervious_surface
+  - building
+  - bare_earth
+  - vegetation
+  - water
+
+dataset:
+  profile: local_semantic
+  root: data/processed
+  image_dir: images
+  mask_dir: masks
+  train_split: train
+  val_split: val
+  ignore_index: 255
+
+tiling:
+  patch_size: 512
+  overlap: 64
+
+normalization:
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+training:
+  batch_size: 4
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  num_workers: 2
+  checkpoint_path: outputs/checkpoints/seg_best.pt
+  device: auto
+
+model:
+  architecture: deeplabv3plus
+  encoder: resnet50
+  encoder_weights: imagenet
+
+change_detection:
+  morphology_kernel: 3
+  morphology_iterations: 1

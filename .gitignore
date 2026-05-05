@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large or generated geospatial/ML artifacts
+data/raw/
+data/processed/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
